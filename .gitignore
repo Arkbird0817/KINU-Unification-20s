@@ -1,0 +1,20 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Data (never commit KINU raw data)
+data/*.csv
+data/*.CSV
+data/*.sav
+data/*.SAV
+!data/README.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

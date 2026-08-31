@@ -1,0 +1,60 @@
+---
+title: "20대 청년층의 통일 필요성 인식에 영향을 미치는 사회적 요인 분석"
+subtitle: "Replication walkthrough"
+output:
+  github_document:
+    toc: true
+    toc_depth: 2
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  fig.path = "output/figures/", dpi = 200
+)
+```
+
+## 1. Overview
+
+This document reproduces the empirical section of:
+
+> 하준서·황진태 (2025). "20대 청년층의 통일 필요성 인식에 영향을 미치는 사회적 요인 분석." 『북한학연구』 21(2), 187-226. DOI [10.23040/kcidoi.2025.21.2.006](https://doi.org/10.23040/kcidoi.2025.21.2.006).
+
+Three hypotheses are tested with a single ordered logistic regression:
+
+- **H1.** Negative perceptions of North Korean defectors lower perceived necessity of unification.
+- **H2.** Concerns about post-unification social conflicts (ideological, generational, regional, class) lower perceived necessity of unification.
+- **H3.** Perceptions of severe current social conflicts in South Korea lower perceived necessity of unification.
+
+## 2. Setup
+
+```{r setup-project}
+source("R/00_setup.R")
+```
+
+## 3. Data preparation
+
+```{r data-prep}
+source("R/01_data_prep.R")
+```
+
+The analytic sample is restricted to respondents aged 20–29 (`age_rge == 1`) across the KINU 2014–2021 waves. Non-response codes are set to `NA` so that `polr` produces the paper's reported N via listwise deletion.
+
+## 4. Main analysis
+
+```{r analysis}
+source("R/02_analysis.R")
+```
+
+**Table 2 correspondence.** The coefficient signs and significance in `table2_polr_coefficients.csv` reproduce the paper's Table 2:
+
+- **Defector variables (H1).** `nk0803` (anger at prejudice) is positive and significant; `nk0805` (excessive demands) is strongly negative; `nk0806` (mutual benefit) is strongly positive. The remaining four defector items (friend introduction, moving next door, violence, job displacement) are not significant, consistent with the paper's interpretation that emotional or physical acceptance alone does not translate into unification support.
+- **Post-unification conflict variables (H2).** Ideological and generational conflict expectations are significantly negative; regional conflict is borderline (*p* ≈ 0.051); class conflict is not significant.
+- **Current South Korean conflict variables (H3).** Only the regional-conflict item is significantly negative; the other five (class, ideology, generation, NK policy, gender) are not significant.
+- **Controls.** Political ideology is significantly negative (progressives report higher perceived necessity); education, income, gender, and region are not significant.
+
+## 5. Session info
+
+```{r session-info}
+sessionInfo()
+```
